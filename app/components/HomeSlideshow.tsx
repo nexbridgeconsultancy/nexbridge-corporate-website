@@ -12,8 +12,11 @@ const slides = [
 export default function HomeSlideshow() {
   const [active, setActive] = useState(0);
   useEffect(() => {
-    const timer = window.setInterval(() => setActive((index) => (index + 1) % slides.length), 6500);
-    return () => window.clearInterval(timer);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    const sync = () => { if(timer !== undefined) window.clearInterval(timer); timer = undefined; if(!preference.matches && !document.hidden) timer = window.setInterval(() => setActive(index => (index + 1) % slides.length),6500); };
+    sync(); preference.addEventListener("change",sync); document.addEventListener("visibilitychange",sync);
+    return () => { if(timer !== undefined) window.clearInterval(timer); preference.removeEventListener("change",sync); document.removeEventListener("visibilitychange",sync); };
   }, []);
   return (
     <div className="nb-home-slideshow" aria-hidden="true">

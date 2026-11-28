@@ -31,11 +31,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true }
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body>
+  const organisation = {"@context":"https://schema.org","@type":"Organization",name:"Nexbridge Management Consulting Pte. Ltd.",url:site,logo:site+"/images/branding/nexbridge-c2.png",email:"nexbridgeconsultancy@gmail.com",description};
+  return <html lang="en-SG"><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organisation).replace(/</g,"\\u003c")}}/>
     <a className="nb-v8-skip" href="#main-content">Skip to main content</a>
     <div className="top"><div className="wrap">SINGAPORE · MANAGEMENT, AI & TECHNOLOGY CONSULTING</div></div>
     <PremiumNavbar />
-    <main id="main-content">{children}</main>
+    <main id="main-content" tabIndex={-1}>{children}</main>
     <footer className="footer"><div className="wrap">
       <div className="footerGrid nb22-footer-grid">
         <div><Link href="/" className="n4-footer-brand" aria-label="Nexbridge homepage"><Image src="/images/branding/nexbridge-c2.png" alt="Nexbridge" width={190} height={100}/></Link><p>Bridging Vision. Delivering Value.<br/>Business strategy, artificial intelligence and technology consulting from Singapore.</p></div>
