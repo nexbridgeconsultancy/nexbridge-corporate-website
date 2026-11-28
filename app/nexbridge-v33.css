@@ -14,9 +14,9 @@ header.nb-nav-shell .nb-nav-link.nb-contact-link:hover{background:#0b426f!import
 .n4 #services .n4-card-top span{color:#526e83}
 .n4 #services .n4-service-card:hover,.n4 #services .n4-service-card:focus-visible{border-color:#3887b9;box-shadow:0 16px 34px #0b315019}
 .n4 .n4-industry{min-width:0;transition:background .2s,border-color .2s}
-.n4 .n4-industry:hover{background:#edf6fc;border-color:#78b3d5}
+.n4 .n4-industry:hover{background:#ffffff22;border-color:#78b3d5}
 .n4 .n4-industry svg{flex-shrink:0}
-.n4 .n4-industry-note{color:#526e83}
+.n4 .n4-industry-note{color:#aec7d9}
 .nb2-ai .nb2-bridge{position:relative;isolation:isolate;border-radius:16px;background:radial-gradient(ellipse at 50% 48%,#1d5b8155,#06172b 80%);box-shadow:0 24px 70px #0004,inset 0 0 50px #6bcaff10}
 .nb2-ai .nb2-bridge svg{filter:drop-shadow(0 0 12px #4db8ed22)}
 .nb33-bridge-key{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:4px 8px 14px}

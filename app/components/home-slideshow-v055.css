@@ -139,3 +139,7 @@
 @media(prefers-reduced-motion:reduce){
  .n4 .n4-service-card,.n4 .n4-industry {transition:none}
 }
+
+/* Accessible slideshow control, outside decorative background. */
+.n4 .nb34-slideshow-control{position:absolute;right:16px;bottom:12px;z-index:3;background:#071c32e8;color:#fff;border:1px solid #a9d5ed;border-radius:5px;padding:9px 12px;font-size:12px;cursor:pointer;min-height:44px}
+@media(prefers-reduced-motion:reduce){.n4 .nb34-slideshow-control{display:none}}

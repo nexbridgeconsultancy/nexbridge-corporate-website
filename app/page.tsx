@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import "./homepage-v04.css";
 import "./launch-polish.css";
 import Link from "next/link";
 import { ArrowUpRight,ArrowRight,BriefcaseBusiness,CloudCog,BrainCircuit,Code2,Compass,Building2,HeartPulse,Truck,Factory,CheckCircle2 } from "lucide-react";
 import AIInsights from "./components/AIInsights";
 import HomeSlideshow from "./components/HomeSlideshow";
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 const services=[
 {icon:Compass,title:"Management Consulting",description:"Business strategy, operating models and practical transformation planning.",href:"/management-consulting",number:"01"},
 {icon:Code2,title:"IT Consulting & Solutions",description:"Technology strategy, architecture and delivery planning.",href:"/it-consulting",number:"02"},

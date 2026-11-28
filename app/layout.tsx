@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   title: { default: "Nexbridge | Management, IT & AI Consulting Singapore", template: "%s | Nexbridge" },
   description,
   applicationName: "Nexbridge",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website", locale: "en_SG",
     siteName: "Nexbridge Management Consulting",
