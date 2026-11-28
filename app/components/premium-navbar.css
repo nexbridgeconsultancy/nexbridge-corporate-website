@@ -14,12 +14,3 @@
 .nb-nav-link.nb-contact-link:hover { background:#d6f0fb; color:#1463b8; }
 @media(max-width:850px) { .nb-nav-inner { flex-direction:column; align-items:flex-start; padding:12px 0; gap:6px; } .nb-nav-links { width:100%; overflow-x:auto; gap:2px; scrollbar-width:thin; } .nb-nav-link { flex-shrink:0; font-size:12px; padding:10px; } }
 @media(prefers-reduced-motion:reduce) { .nb-nav-link,.nb-nav-link span { transition:none; } }
-/* Optional global navigation enhancement: import this in app/layout.tsx. */
-header nav a, header nav button, .nb-navbar nav a, .premium-navbar nav a {
-  font-size: 16px !important;
-  font-weight: 650 !important;
-  letter-spacing: -.01em;
-}
-@media (max-width: 900px) {
- header nav a, header nav button, .nb-navbar nav a, .premium-navbar nav a { font-size: 14px !important; }
-}

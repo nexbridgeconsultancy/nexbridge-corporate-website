@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,12 +20,13 @@ const items = [
 export default function PremiumNavbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  return <header className="nb-nav-shell" onKeyDown={event=>{if(event.key==="Escape"&&open){setOpen(false);document.querySelector<HTMLButtonElement>(".nb-v7-toggle")?.focus();}}}>
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  return <header className="nb-nav-shell" onKeyDown={event=>{if(event.key==="Escape"&&open){setOpen(false);toggleRef.current?.focus();}}}>
     <div className="wrap nb-nav-inner">
       <Link href="/" className="nb-nav-brand" aria-label="Nexbridge homepage" onClick={()=>setOpen(false)}>
         <Image src="/images/branding/nexbridge-c2.png" alt="Nexbridge" width={180} height={90} priority />
       </Link>
-      <button className="nb-v7-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="nb-main-nav" onClick={()=>setOpen(!open)}>
+      <button ref={toggleRef} className="nb-v7-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="nb-main-nav" onClick={()=>setOpen(!open)}>
         {open ? <X size={25}/> : <Menu size={25}/>}
       </button>
       <nav id="nb-main-nav" className={`nb-nav-links${open?" nb-v7-open":""}`} aria-label="Main navigation">
