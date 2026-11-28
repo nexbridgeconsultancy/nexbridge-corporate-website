@@ -36,11 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <PremiumNavbar />
     <main id="main-content">{children}</main>
     <footer className="footer"><div className="wrap">
-      <div className="footerGrid">
+      <div className="footerGrid nb22-footer-grid">
         <div><Link href="/" className="n4-footer-brand" aria-label="Nexbridge homepage"><Image src="/images/branding/nexbridge-c2.png" alt="Nexbridge" width={190} height={100}/></Link><p>Bridging Vision. Delivering Value.<br/>Business strategy and technology consulting from Singapore.</p></div>
-        <nav className="footerLinks" aria-label="Footer navigation">
-          <Link href="/about">About</Link><Link href="/management-consulting">Management</Link><Link href="/it-consulting">IT Consulting</Link><Link href="/cloud-devops">Cloud & DevOps</Link><Link href="/ai-automation">AI & Automation</Link><Link href="/industries">Industries</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>
-        </nav>
+        <nav className="nb22-footer-col" aria-label="Services"><h2>Our services</h2><Link href="/management-consulting">Management Consulting</Link><Link href="/it-consulting">IT Consulting</Link><Link href="/cloud-devops">Cloud & DevOps</Link><Link href="/ai-automation">AI & Automation</Link></nav><nav className="nb22-footer-col" aria-label="Company"><h2>Company</h2><Link href="/about">About Nexbridge</Link><Link href="/industries">Industries</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link></nav><div className="nb22-footer-col"><h2>Get in touch</h2><p>Singapore</p><a href="mailto:nexbridgeconsultancy@gmail.com">nexbridgeconsultancy@gmail.com</a><Link href="/contact">Business enquiries ↗</Link></div>
       </div>
       <div className="footnote">© {new Date().getFullYear()} Nexbridge Management Consulting Pte. Ltd. All rights reserved. · Singapore</div>
     </div></footer>
