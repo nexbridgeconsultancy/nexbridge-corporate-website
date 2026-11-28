@@ -14,11 +14,11 @@ const industries=[
 {icon:HeartPulse,label:"Healthcare"},
 {icon:Building2,label:"Financial Services"},
 {icon:Truck,label:"Logistics & Supply Chain"},
-{icon:Factory,label:"Growing Enterprises"}];
+{icon:Factory,label:"Growing Enterprises"},{icon:Building2,label:"Civil Infrastructure & Utilities"},{icon:Factory,label:"Energy & Industrial Sectors"}];
 export default function Home(){return <div className="n4 nb-polish">
 <section className="n4-hero"><HomeSlideshow/><div className="wrap n4-hero-grid">
 <div className="n4-hero-copy"><div className="n4-kicker n4-kicker-light">SINGAPORE-BASED · GLOBALLY MINDED</div><h1>Bridging Vision.<br/><span>Delivering Value.</span></h1>
-<p className="n4-hero-lead">Business strategy meets practical technology execution.</p><p className="n4-hero-detail">Management consulting, technology advisory and cloud engineering—aligned to the decisions your organisation needs to make.</p>
+<p className="n4-hero-lead">Business strategy meets practical technology execution.</p><p className="n4-hero-detail">Management consulting, technology advisory, AI automation and cloud engineering—aligned to the decisions your organisation needs to make.</p>
 <div className="n4-actions"><Link href="/contact" className="n4-primary">Start a Conversation <ArrowUpRight size={19}/></Link><Link href="#services" className="n4-secondary">Explore Our Services <ArrowRight size={18}/></Link></div>
 <div className="n4-hero-bottom"><span>STRATEGY</span><i/><span>TECHNOLOGY</span><i/><span>EXECUTION</span></div></div>
 <div className="n4-hero-visual nb-original-hero-visual" aria-hidden="true"><div className="n4-visual-halo"/><div className="n4-visual-grid"/></div>

@@ -15,7 +15,7 @@ const site = "https://www.nexbridgeconsultancy.com";
 const description = "Singapore-based management consulting, IT advisory, AI automation and Cloud & DevOps services. Bridging Vision. Delivering Value.";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: "Nexbridge | Management & IT Consulting Singapore", template: "%s | Nexbridge" },
+  title: { default: "Nexbridge | Management, IT & AI Consulting Singapore", template: "%s | Nexbridge" },
   description,
   applicationName: "Nexbridge",
   alternates: { canonical: "/" },
