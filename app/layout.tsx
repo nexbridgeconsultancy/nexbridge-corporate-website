@@ -11,6 +11,7 @@ import "./v10-premium.css";
 import "./v102-hero.css";
 import "./nexbridge-v2.css";
 import "./nexbridge-v3.css";
+import "./nexbridge-v33.css";
 
 const site = "https://www.nexbridgeconsultancy.com";
 const description = "Singapore-based management consulting, IT advisory, AI automation and Cloud & DevOps services. Bridging Vision. Delivering Value.";
@@ -19,7 +20,6 @@ export const metadata: Metadata = {
   title: { default: "Nexbridge | Management, IT & AI Consulting Singapore", template: "%s | Nexbridge" },
   description,
   applicationName: "Nexbridge",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website", locale: "en_SG",
     siteName: "Nexbridge Management Consulting",
