@@ -11,6 +11,7 @@ const items = [
   { label: "About", href: "/about" },
   { label: "IT Consulting", href: "/it-consulting" },
   { label: "Cloud & DevOps", href: "/cloud-devops" },
+  { label: "AI & Automation", href: "/ai-automation" },
   { label: "Management", href: "/management-consulting" },
   { label: "Industries", href: "/industries" },
   { label: "Contact", href: "/contact" },

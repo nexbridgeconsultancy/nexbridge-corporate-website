@@ -9,9 +9,10 @@ import "./v08-launch.css";
 import "./v09-audit.css";
 import "./v10-premium.css";
 import "./v102-hero.css";
+import "./nexbridge-v2.css";
 
 const site = "https://www.nexbridgeconsultancy.com";
-const description = "Singapore-based management consulting, IT advisory and Cloud & DevOps services. Bridging Vision. Delivering Value.";
+const description = "Singapore-based management consulting, IT advisory, AI automation and Cloud & DevOps services. Bridging Vision. Delivering Value.";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: "Nexbridge | Management & IT Consulting Singapore", template: "%s | Nexbridge" },
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <div className="footerGrid">
         <div><Link href="/" className="n4-footer-brand" aria-label="Nexbridge homepage"><Image src="/images/branding/nexbridge-c2.png" alt="Nexbridge" width={190} height={100}/></Link><p>Bridging Vision. Delivering Value.<br/>Business strategy and technology consulting from Singapore.</p></div>
         <nav className="footerLinks" aria-label="Footer navigation">
-          <Link href="/about">About</Link><Link href="/management-consulting">Management</Link><Link href="/it-consulting">IT Consulting</Link><Link href="/cloud-devops">Cloud & DevOps</Link><Link href="/industries">Industries</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>
+          <Link href="/about">About</Link><Link href="/management-consulting">Management</Link><Link href="/it-consulting">IT Consulting</Link><Link href="/cloud-devops">Cloud & DevOps</Link><Link href="/ai-automation">AI & Automation</Link><Link href="/industries">Industries</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>
         </nav>
       </div>
       <div className="footnote">© {new Date().getFullYear()} Nexbridge Management Consulting Pte. Ltd. All rights reserved. · Singapore</div>
