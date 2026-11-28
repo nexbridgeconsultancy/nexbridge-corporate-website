@@ -20,7 +20,7 @@ const items = [
 export default function PremiumNavbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  return <header className="nb-nav-shell">
+  return <header className="nb-nav-shell" onKeyDown={event=>{if(event.key==="Escape"&&open){setOpen(false);document.querySelector<HTMLButtonElement>(".nb-v7-toggle")?.focus();}}}>
     <div className="wrap nb-nav-inner">
       <Link href="/" className="nb-nav-brand" aria-label="Nexbridge homepage" onClick={()=>setOpen(false)}>
         <Image src="/images/branding/nexbridge-c2.png" alt="Nexbridge" width={180} height={90} priority />
