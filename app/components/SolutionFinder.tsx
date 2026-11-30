@@ -1,0 +1,6 @@
+"use client";
+import {useState} from "react";
+import Link from "next/link";
+import {ArrowUpRight} from "lucide-react";
+import {solutions} from "../client-solutions";
+export default function SolutionFinder(){const [selected,setSelected]=useState(0);const s=solutions[selected];return <section className="nb4-section nb4-finder"><div className="wrap"><p className="nb4-label">START WITH YOUR OBJECTIVE</p><h2>What would you like to achieve?</h2><div className="nb4-split"><fieldset><legend>Choose a business priority</legend>{solutions.map((item,i)=><label key={item.goal} className={selected===i?"nb4-selected":""}><input type="radio" name="business-goal" checked={selected===i} onChange={()=>setSelected(i)}/>{item.goal}</label>)}</fieldset><article aria-live="polite"><p className="nb4-label">SUGGESTED STARTING POINT</p><h3>{s.title}</h3><p>{s.body}</p><p><strong>Potential deliverables:</strong> {s.output}</p><Link className="nb4-link" href={s.href}>Explore capability <ArrowUpRight size={18}/></Link><Link className="nb4-button" href="/contact">Discuss your requirements</Link></article></div></div></section>}
