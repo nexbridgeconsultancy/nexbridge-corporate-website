@@ -25,7 +25,7 @@ export default function PremiumNavbar() {
   return <header className="nb-nav-shell" onKeyDown={event=>{if(event.key==="Escape"&&open){setOpen(false);toggleRef.current?.focus();}}}>
     <div className="wrap nb-nav-inner">
       <Link href="/" className="nb-nav-brand" aria-label="Nexbridge homepage" onClick={()=>setOpen(false)}>
-        <Image src="/images/branding/nexbridge-ai.webp" alt="" width={64} height={44} priority /><span className="nb41-wordmark">NEX<span>BRIDGE</span><small>MANAGEMENT CONSULTING</small></span>
+        <Image src="/images/branding/nexbridge-c2.png" alt="Nexbridge" width={180} height={90} priority />
       </Link>
       <button ref={toggleRef} className="nb-v7-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="nb-main-nav" onClick={()=>setOpen(!open)}>
         {open ? <X size={25}/> : <Menu size={25}/>}
