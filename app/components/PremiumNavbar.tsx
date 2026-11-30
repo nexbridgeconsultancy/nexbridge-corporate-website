@@ -9,6 +9,7 @@ import "./navbar-v07.css";
 
 const items = [
   { label: "About", href: "/about" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Management", href: "/management-consulting" },
   { label: "AI & Automation", href: "/ai-automation" },
   { label: "IT Consulting", href: "/it-consulting" },
