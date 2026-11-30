@@ -13,6 +13,7 @@ import "./nexbridge-v2.css";
 import "./nexbridge-v3.css";
 import "./nexbridge-v33.css";
 import "./nexbridge-v4.css";
+import "./nexbridge-v41.css";
 
 const site = "https://www.nexbridgeconsultancy.com";
 const description = "Singapore-based management consulting, IT advisory, AI automation and Cloud & DevOps services. Bridging Vision. Delivering Value.";
