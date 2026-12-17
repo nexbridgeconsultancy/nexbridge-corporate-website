@@ -1,111 +1,36 @@
+import VisualStory from "./components/VisualStory";
+import IntelligenceJourney from "./components/IntelligenceJourney";
 import type { Metadata } from "next";
+import "./homepage-v04.css";
+import "./launch-polish.css";
 import Link from "next/link";
-import {
-  ArrowRight, ArrowUpRight, Building2, Check, BrainCircuit, HardHat, Laptop,
-  MessageCircle, Phone, Mail, Truck, Hotel, BriefcaseBusiness, UsersRound,
-} from "lucide-react";
-import EnquiryBrief from "./components/EnquiryBrief";
-import "./home-v53.css";
+import { ArrowUpRight,ArrowRight,BriefcaseBusiness,CloudCog,BrainCircuit,Code2,Compass,Building2,HeartPulse,Truck,Factory,CheckCircle2 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: { absolute: "Nexbridge | Management Consulting, Business Software & AI Singapore" },
-  description: "Management consulting, workforce planning, customised business software, AI and technology advisory for Singapore companies.",
-  alternates: { canonical: "/" }, openGraph: { url: "/" },
-};
-const stages = [
-  ["Understand", "Tell us about your requirements and business priorities."],
-  ["Plan", "Identify the resources, processes and technology you need."],
-  ["Agree", "Agree the scope, deliverables and next steps."],
-  ["Support", "Support implementation, training and day-to-day workflows."],
-];
-const sectors = [
-  { name: "Technology", Icon: Laptop },
-  { name: "Construction", Icon: HardHat },
-  { name: "Logistics", Icon: Truck },
-  { name: "Hospitality", Icon: Hotel },
-  { name: "Professional services", Icon: BriefcaseBusiness },
-];
-const principles = [
-  ["Local and accessible", "Speak directly with our Singapore team."],
-  ["Built around your needs", "Start with the business problem, not a predetermined product."],
-  ["Clarity from the start", "Agree the scope and terms before work begins."],
-];
-
-export default function Home() {
-  return <div className="h53">
-    <section className="h53-hero">
-      <div className="wrap h53-hero-inner">
-        <span className="h53-location"><Building2 size={16}/> Singapore · Business consulting</span>
-        <h1>Hire the right people.<br/><em>Run your business better.</em></h1>
-        <p>Workforce advisory, management consulting and business software for Singapore companies.</p>
-        <div className="h53-actions">
-          <Link className="v5-btn v5-btn-light" href="#enquiry">Discuss your business needs <ArrowRight size={18}/></Link>
-          <a className="h53-wa" href="https://wa.me/6589407056"><MessageCircle size={19}/> Talk to us on WhatsApp</a>
-        </div>
-      </div>
-    </section>
-
-    <section className="h53-about" aria-labelledby="about-home">
-      <div className="wrap h53-about-grid">
-        <div><h2 id="about-home">About us</h2><p className="h53-tagline">Bridging Vision. Delivering Value.</p></div>
-        <div><p>Nexbridge connects business priorities with the people, processes and technology that support them. Based in Singapore, we help companies make practical decisions and develop solutions around their actual needs.</p><Link className="h53-link" href="/about">Get to know Nexbridge <ArrowUpRight size={17}/></Link></div>
-      </div>
-    </section>
-
-    <section className="h53-services" aria-labelledby="service-home">
-      <div className="wrap">
-        <h2 id="service-home">People. Strategy. <em>Technology.</em></h2>
-        <p className="h53-section-lead">Bring us the challenge you face today. Together, we can determine the practical next step.</p>
-        <div className="h53-feature">
-          <div className="h53-feature-copy">
-            <div className="h53-icon-dark"><UsersRound size={29} strokeWidth={1.6}/></div>
-            <h3>Management consulting &amp; workforce planning</h3>
-            <p>Plan your workforce, improve how your teams operate and turn business priorities into practical decisions.</p>
-            <ul>{["Workforce needs, skills and capacity planning","Training, onboarding and operational readiness","Business strategy and process improvement"].map(x=><li key={x}><Check size={17}/>{x}</li>)}</ul>
-            <Link className="v5-btn v5-btn-light" href="/management-consulting">Explore management consulting <ArrowRight size={17}/></Link>
-          </div>
-          <div className="h53-feature-photo" role="img" aria-label="Contemporary collaborative office environment"/>
-        </div>
-        <p className="h53-scope">Workforce advisory is part of our management consulting services; regulated employment placement is outside our scope.</p>
-        <div className="h53-secondary">
-          <article>
-            <Laptop size={34} strokeWidth={1.55}/>
-            <div><h3>Build tools that fit your business.</h3><p>HRMS, CRM, websites, customised business software and API integrations.</p><Link className="h53-link" href="/solutions">Business software <ArrowUpRight size={17}/></Link></div>
-          </article>
-          <article>
-            <BrainCircuit size={34} strokeWidth={1.55}/>
-            <div><h3>Put technology to work.</h3><p>AI integration, workflow automation and technology advisory for better business decisions.</p><Link className="h53-link" href="/ai-automation">Technology &amp; AI <ArrowUpRight size={17}/></Link></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section className="h53-process" aria-labelledby="process-home">
-      <div className="wrap">
-        <h2 id="process-home">From your first brief to a practical plan.</h2>
-        <ol className="h53-timeline">{stages.map(([title,detail],i)=><li key={title}><span className="h53-step" aria-hidden="true">{i+1}</span><h3>{title}</h3><p>{detail}</p></li>)}</ol>
-      </div>
-    </section>
-
-    <section className="h53-industries" aria-labelledby="sector-home">
-      <div className="wrap">
-        <div className="h53-inline-title"><h2 id="sector-home">Industries we focus on</h2><Link className="h53-link" href="/industries">Explore all industries <ArrowUpRight size={17}/></Link></div>
-        <div className="h53-sector-row">{sectors.map(({name,Icon})=><div key={name}><Icon size={27} strokeWidth={1.6}/><span>{name}</span></div>)}</div>
-      </div>
-    </section>
-
-    <section className="h53-why" aria-labelledby="why-home">
-      <div className="wrap">
-        <h2 id="why-home">A straightforward way to work together.</h2>
-        <div className="h53-principles">{principles.map(([title,desc])=><article key={title}><Check size={22}/><div><h3>{title}</h3><p>{desc}</p></div></article>)}</div>
-      </div>
-    </section>
-
-    <section className="h53-contact" id="enquiry">
-      <div className="wrap h53-contact-grid">
-        <div className="h53-contact-info"><h2>Let&apos;s talk about what you need.</h2><p>Choose the easiest way to reach our Singapore team.</p><a className="h53-contact-link" href="https://wa.me/6589407056"><MessageCircle size={22}/> WhatsApp +65 8940 7056</a><a className="h53-contact-link" href="tel:+6589407056"><Phone size={20}/> +65 8940 7056</a><a className="h53-contact-link" href="mailto:info@nexbridgeconsultancy.com"><Mail size={20}/> info@nexbridgeconsultancy.com</a><p className="h53-address">230 Victoria Street, #15-01 Bugis Junction Towers<br/>Singapore 188024</p></div>
-        <EnquiryBrief compact/>
-      </div>
-    </section>
-  </div>;
-}
+import HomeSlideshow from "./components/HomeSlideshow";
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
+const services=[
+{icon:Compass,title:"Management Consulting",description:"Business strategy, operating models and practical transformation planning.",href:"/management-consulting",number:"01"},
+{icon:Code2,title:"IT Consulting & Solutions",description:"Technology strategy, architecture and delivery planning.",href:"/it-consulting",number:"02"},
+{icon:CloudCog,title:"Cloud & DevOps",description:"Cloud foundations, automation, CI/CD and reliability.",href:"/cloud-devops",number:"03"},
+{icon:BrainCircuit,title:"AI & Automation",description:"Connect business priorities with responsible AI, intelligent workflows and measurable outcomes.",href:"/ai-automation",number:"04"}];
+const industries=[
+{icon:Code2,label:"Technology & SaaS"},
+{icon:BriefcaseBusiness,label:"Professional Services"},
+{icon:HeartPulse,label:"Healthcare"},
+{icon:Building2,label:"Financial Services"},
+{icon:Truck,label:"Logistics & Supply Chain"},
+{icon:Factory,label:"Growing Enterprises"},{icon:Building2,label:"Civil Infrastructure & Utilities"},{icon:Factory,label:"Energy & Industrial Sectors"}];
+export default function Home(){return <div className="n4 nb-polish">
+<section className="n4-hero"><HomeSlideshow/><div className="wrap n4-hero-grid">
+<div className="n4-hero-copy"><div className="n4-kicker n4-kicker-light">SINGAPORE-BASED · GLOBALLY MINDED</div><h1>Bridging Vision.<br/><span>Delivering Value.</span></h1>
+<p className="n4-hero-lead">Reduce complexity. Improve operations. Build for growth.</p><p className="n4-hero-detail">Singapore-based consulting for business transformation, practical AI adoption, modern applications and dependable cloud infrastructure.</p>
+<div className="n4-actions"><Link href="/contact" className="n4-primary">Start a Conversation <ArrowUpRight size={19}/></Link><Link href="#services" className="n4-secondary">Explore Our Services <ArrowRight size={18}/></Link></div>
+<div className="n4-hero-bottom"><span>STRATEGY</span><i/><span>AI & TECHNOLOGY</span><i/><span>EXECUTION</span></div></div>
+<div className="n4-hero-visual nb-original-hero-visual" aria-hidden="true"><div className="n4-visual-halo"/><div className="n4-visual-grid"/></div>
+</div></section>
+<section className="n4-principles"><div className="wrap n4-principles-inner"><span>OUR APPROACH</span><strong>Understand the challenge.</strong><strong>Define the direction.</strong><strong>Make progress measurable.</strong></div></section>
+<section className="n4-section" id="services"><div className="wrap"><div className="n4-heading-row"><div><div className="n4-kicker">01 / WHAT WE DO</div><h2>Expertise built around<br/><em>your business goals.</em></h2></div><p>Practical advisory across business operations, technology strategy, AI and modern engineering.</p></div><div className="n4-service-grid">{services.map(s=><Link href={s.href} key={s.number} className="n4-service-card"><div className="n4-card-top"><s.icon size={32} strokeWidth={1.5}/><span>{s.number} / 04</span></div><h3>{s.title}</h3><p>{s.description}</p><div className="n4-card-link">Explore service <ArrowUpRight size={19}/></div></Link>)}</div></div></section>
+<IntelligenceJourney/><VisualStory/><section className="n4-about"><div className="wrap n4-about-grid"><div className="n4-about-art"><div className="n4-about-ring" aria-hidden="true"/><div className="n4-about-text">From priorities<br/>to <em>progress.</em></div></div><div className="n4-about-copy"><div className="n4-kicker">02 / ABOUT NEXBRIDGE</div><h2>Business first.<br/><em>Technology informed.</em></h2><p>Nexbridge Management Consulting Pte. Ltd. is a Singapore-based management and technology consultancy.</p><p>We focus on understanding business needs, evaluating options and building realistic plans for implementation.</p><div className="n4-checks"><span><CheckCircle2 size={18}/> Business-led assessment</span><span><CheckCircle2 size={18}/> Practical recommendations</span><span><CheckCircle2 size={18}/> Clear implementation priorities</span></div><Link href="/about" className="n4-outline">Our Approach <ArrowUpRight size={18}/></Link></div></div></section>
+<section className="n4-section n4-industry-section"><div className="wrap"><div className="n4-heading-row"><div><div className="n4-kicker">03 / SECTOR PERSPECTIVES</div><h2>Context matters.<br/><em>In every industry.</em></h2></div><p>Explore how business and technology challenges vary across sectors.</p></div><div className="n4-industry-grid">{industries.map(x=><Link href="/industries" className="n4-industry" key={x.label}><x.icon size={25} strokeWidth={1.6}/><strong>{x.label}</strong><ArrowUpRight size={16}/></Link>)}</div><p className="n4-industry-note">Areas of advisory focus; not a claim of existing client engagements.</p></div></section>
+<section className="n4-cta"><div className="wrap n4-cta-inner"><div><div className="n4-kicker n4-kicker-light">04 / LET&apos;S CONNECT</div><h2>Ready to move<br/><em>forward together?</em></h2><p>Tell us about your priorities and explore the next step.</p></div><Link href="/contact" className="n4-primary n4-primary-light">Get in Touch <ArrowUpRight size={20}/></Link></div></section>
+</div>}
