@@ -1,114 +1,49 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight, ArrowUpRight, UsersRound, ContactRound, Globe2, Cable,
-  BrainCircuit, CloudCog, Compass, Code2, Workflow, Building2, ChartNoAxesCombined,
-  Layers3, PanelsTopLeft, CheckCircle2
-} from "lucide-react";
-import HomeSlideshow from "./components/HomeSlideshow";
-import { ButtonLink } from "./components/SiteElements";
-import "./home-v51.css";
+import { UsersRound, Compass, Laptop, ArrowUpRight, MessageCircle, ArrowRight, Check, Building2 } from "lucide-react";
+import EnquiryBrief from "./components/EnquiryBrief";
+import "./home-v52.css";
 
-export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
+export const metadata: Metadata = { title: { absolute: "Nexbridge | Workforce, Management & Business Software Singapore" }, description: "Workforce advisory, management consulting and customised business software for Singapore companies. Discuss your business needs with Nexbridge.", alternates: { canonical: "/" }, openGraph: { url: "/" } };
+const offers = [
+  { Icon: UsersRound, title: "Workforce & hiring support", text: "Plan the people, skills and resources your business needs across IT and non-IT roles.", href: "/workforce" },
+  { Icon: Compass, title: "Management consulting", text: "Improve operations, workforce planning and business processes with practical advice.", href: "/management-consulting" },
+  { Icon: Laptop, title: "Business software & AI", text: "Customised HRMS, CRM, websites, APIs and smart automation that fit your business.", href: "/solutions" },
+];
+const steps = [
+  ["Share your needs", "Tell us about your business and workforce goals."],
+  ["Define the requirements", "Clarify roles, skills, capacity and priorities."],
+  ["Agree the next step", "Plan operational support or consult an appropriately licensed employment agency for placement."],
+  ["Support your operations", "Discuss onboarding, training and workforce processes."],
+];
+const sectors = ["Technology", "Construction", "Logistics", "Hospitality", "Professional services"];
 
-const groups = [
-  {
-    title: "Manage your business",
-    description: "Simplify daily operations and keep your people, customers and information connected.",
-    theme: "people",
-    items: [
-      { label: "HRMS & workforce management", href: "/solutions#hrms", Icon: UsersRound },
-      { label: "CRM & customer management", href: "/solutions#crm", Icon: ContactRound },
-      { label: "Management consulting", href: "/management-consulting", Icon: Compass },
-    ],
-  },
-  {
-    title: "Build your digital presence",
-    description: "Reach more customers and develop software that fits the way your business works.",
-    theme: "digital",
-    items: [
-      { label: "Websites & applications", href: "/solutions#websites", Icon: Globe2 },
-      { label: "Custom business software", href: "/solutions#custom", Icon: Code2 },
-      { label: "API development & integration", href: "/solutions#apis", Icon: Cable },
-    ],
-  },
-  {
-    title: "Work smarter with technology",
-    description: "Make better decisions, automate routine tasks and build reliable technology foundations.",
-    theme: "ai",
-    items: [
-      { label: "AI tools & automation", href: "/ai-automation", Icon: BrainCircuit },
-      { label: "IT consulting", href: "/it-consulting", Icon: Layers3 },
-      { label: "Cloud & DevOps", href: "/cloud-devops", Icon: CloudCog },
-    ],
-  },
-] as const;
-
-function ServiceIllustration({ theme }: { theme: string }) {
-  return <div className={"h51-illustration h51-illustration-" + theme} aria-hidden="true">
-    {theme === "people" ? <>
-      <div className="h51-mini h51-people"><UsersRound size={24}/><span className="h51-lines"><i/><i/></span><span className="h51-check"><CheckCircle2 size={18}/></span></div>
-      <div className="h51-mini h51-customers"><ContactRound size={24}/><span className="h51-lines"><i/><i/></span><span className="h51-check"><CheckCircle2 size={18}/></span></div>
-      <div className="h51-mini h51-people-chart"><ChartNoAxesCombined size={30}/><div className="h51-bars"><i/><i/><i/><i/></div></div>
-    </> : theme === "digital" ? <>
-      <div className="h51-browser"><div className="h51-browser-top"><i/><i/><i/></div><div className="h51-browser-content"><div><i/><i/><i/></div><PanelsTopLeft size={37}/></div></div>
-      <div className="h51-float h51-code"><Code2 size={23}/></div><div className="h51-float h51-cable"><Cable size={23}/></div>
-    </> : <>
-      <div className="h51-ai-network"><div className="h51-ai-center"><BrainCircuit size={39} strokeWidth={1.5}/></div><div className="h51-node h51-node-top"><CloudCog size={22}/></div><div className="h51-node h51-node-left"><Workflow size={22}/></div><div className="h51-node h51-node-right"><ChartNoAxesCombined size={22}/></div></div>
-    </>}
-  </div>;
-}
 export default function Home() {
-  return <div className="h51">
-    <section className="v5-home-hero h51-hero">
-      <HomeSlideshow/>
-      <div className="wrap v5-hero-content">
-        <span className="v5-eyebrow">Singapore · Business & technology consulting</span>
-        <h1>Bridging Vision.<br/><em>Delivering Value.</em></h1>
-        <p>Business consulting, customised software and AI solutions for the way you work.</p>
-        <div className="v5-actions"><ButtonLink href="/solutions" light>Explore our solutions</ButtonLink><Link href="/contact" className="v5-text-link v5-on-dark">Contact us <ArrowRight size={18}/></Link></div>
+  return <div className="h52">
+    <section className="h52-hero">
+      <div className="wrap h52-hero-inner">
+        <span className="h52-location"><Building2 size={17}/> Singapore · Business consulting</span>
+        <h1>Plan your workforce.<br/><em>Run your business better.</em></h1>
+        <p>Workforce advisory, management consulting and business software for Singapore companies.</p>
+        <div className="h52-actions"><Link className="v5-btn v5-btn-light" href="/workforce">Discuss workforce needs <ArrowRight size={18}/></Link><a className="h52-wa" href="https://wa.me/6589407056"><MessageCircle size={19}/> Talk to us on WhatsApp</a></div>
       </div>
     </section>
-
-    <section className="h51-section h51-about" aria-labelledby="h51-about-title">
-      <div className="wrap h51-about-grid">
-        <div>
-          <span className="h51-kicker">About us</span>
-          <h2 id="h51-about-title">Your partner in business<br className="h51-desktop-break"/> and technology.</h2>
-          <p>Nexbridge is a Singapore-based consultancy helping organisations improve their operations, connect their systems and grow through practical technology.</p>
-          <p>From managing employees and customers to building websites, integrating APIs and adopting AI, we turn your business requirements into workable solutions.</p>
-          <Link className="h51-link" href="/about">About Nexbridge <ArrowUpRight size={18}/></Link>
-        </div>
-        <div className="h51-connection" aria-label="Nexbridge connects your business with practical technology">
-          <div className="h51-connect-node"><div className="h51-connect-icon"><Building2 size={30} strokeWidth={1.65}/></div><strong>Your business</strong><span>People · Customers · Operations</span></div>
-          <div className="h51-connector"><div className="h51-connect-line"/><div className="h51-bridge"><Workflow size={25} strokeWidth={1.7}/><span>Nexbridge</span></div><div className="h51-connect-line"/></div>
-          <div className="h51-connect-node"><div className="h51-connect-icon h51-tech-icon"><Layers3 size={30} strokeWidth={1.65}/></div><strong>Connected technology</strong><span>Software · Integration · AI</span></div>
-        </div>
+    <section className="h52-section h52-intro" aria-labelledby="about-home">
+      <div className="wrap h52-intro-row">
+        <h2 id="about-home">About us</h2>
+        <div><p>Nexbridge is a Singapore-based consultancy connecting people, business processes and technology. We help organisations plan their workforce, improve day-to-day operations and adopt tools that work for them.</p><Link className="h52-link" href="/about">Get to know Nexbridge <ArrowUpRight size={17}/></Link></div>
       </div>
     </section>
-
-    <section className="h51-section h51-services" aria-labelledby="h51-services-title">
-      <div className="wrap">
-        <div className="h51-title-row"><h2 id="h51-services-title">What we do</h2><Link className="h51-link" href="/solutions">All business solutions <ArrowUpRight size={18}/></Link></div>
-        <div className="h51-services-grid">
-          {groups.map(group => <article className="h51-service" key={group.theme}>
-            <ServiceIllustration theme={group.theme}/>
-            <div className="h51-service-copy"><h3>{group.title}</h3><p>{group.description}</p>
-              <ul>{group.items.map(({ label, href, Icon }) => <li key={href}><Link href={href}><Icon size={18} strokeWidth={1.7}/><span>{label}</span><ArrowUpRight size={14}/></Link></li>)}</ul>
-            </div>
-          </article>)}
-        </div>
-      </div>
+    <section className="h52-section h52-offers" aria-labelledby="our-services">
+      <div className="wrap"><h2 id="our-services">Our services</h2><div className="h52-offer-grid">
+        {offers.map(({Icon,title,text,href})=><article className="h52-offer" key={href}><Icon size={32} strokeWidth={1.55}/><h3>{title}</h3><p>{text}</p><Link href={href} className="h52-link">Learn more <ArrowUpRight size={17}/></Link></article>)}
+      </div></div>
     </section>
-
-    <section className="h51-section h51-industries">
-      <div className="wrap h51-industries-row">
-        <div><h2>Industries we serve</h2><p>Small and growing businesses, professional services, construction, energy, hospitality, logistics and more.</p></div>
-        <Link className="h51-link" href="/industries">Explore industries <ArrowUpRight size={18}/></Link>
-      </div>
+    <section className="h52-section" aria-labelledby="process-home">
+      <div className="wrap"><h2 id="process-home">How we support your workforce</h2><ol className="h52-steps">{steps.map(([title,detail],i)=><li key={title}><span aria-hidden="true">{i+1}</span><h3>{title}</h3><p>{detail}</p></li>)}</ol><p className="h52-note">Recruitment, matching and placement are regulated employment agency activities and are not performed by Nexbridge. Where required, clients should engage an appropriately licensed provider directly.</p></div>
     </section>
-    <section className="h51-contact">
-      <div className="wrap h51-contact-row"><div><h2>Let’s discuss your business.</h2><p>Tell us what you need. We’ll help you find the right solution.</p></div><ButtonLink href="/contact" light>Get in touch</ButtonLink></div>
-    </section>
+    <section className="h52-sector" aria-labelledby="sector-home"><div className="wrap h52-sector-row"><div><h2 id="sector-home">Industries we focus on</h2><div className="h52-chips">{sectors.map(x=><span key={x}>{x}</span>)}</div></div><Link className="h52-link" href="/industries">Explore industries <ArrowUpRight size={16}/></Link></div></section>
+    <section className="h52-section" aria-labelledby="why-home"><div className="wrap h52-why"><h2 id="why-home">Why Nexbridge</h2><ul>{["Singapore-based and easy to reach","Practical advice tailored to your business","Clear scope before work begins"].map(x=><li key={x}><Check size={19}/>{x}</li>)}</ul></div></section>
+    <section className="h52-section h52-contact" id="enquiry"><div className="wrap h52-contact-grid"><div><h2>Tell us what your business needs.</h2><p>Start a conversation with our Singapore team.</p><a href="https://wa.me/6589407056" className="h52-wa"><MessageCircle size={20}/> +65 8940 7056</a></div><EnquiryBrief compact/></div></section>
   </div>;
 }
