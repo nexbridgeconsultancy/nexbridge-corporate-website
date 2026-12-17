@@ -11,3 +11,49 @@
 .h52-contact .v5-enquiry{background:white;color:var(--ink);padding:22px 24px;border-radius:8px}.h52-contact .v5-enquiry p,.h52-contact .v5-enquiry small{color:var(--muted)}.h52-contact .v5-enquiry h2{color:var(--navy)}
 @media(max-width:780px){.h52-hero-inner{padding:48px 0 54px}.h52-section{padding:36px 0}.h52-intro-row,.h52-why,.h52-contact-grid{grid-template-columns:1fr;gap:18px}.h52-offer-grid{grid-template-columns:1fr;gap:12px}.h52-offer{padding:18px 20px 10px}.h52-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}.h52-sector-row{flex-direction:column;align-items:start}.h52-contact .v5-enquiry{padding:18px}.h52-hero p{font-size:17px}.h52-contact-grid{gap:24px}}
 @media(max-width:420px){.h52-steps{grid-template-columns:1fr}.h52-actions{gap:10px}.h52-actions>a{width:100%;justify-content:center}.h52-hero h1{font-size:38px}}
+
+/* Editorial polish: hierarchy, photography and restrained brand colour. */
+.h52-hero{background:linear-gradient(90deg,#061b2ef5 0%,#0a2941cf 42%,#102e4324 100%),url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=2000&q=85') center 45%/cover no-repeat}
+.h52-hero-inner{padding:60px 0 65px}
+.h52-hero h1{font-size:clamp(40px,5.2vw,69px);letter-spacing:-.048em;max-width:940px}
+.h52-hero h1 em{color:#8cdef5}
+.h52-intro{padding:55px 0;background:#fff}
+.h52-intro-row{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:62px}
+.h52-intro-copy h2{margin-bottom:17px}
+.h52-intro-copy h2:after{content:"";display:block;width:43px;height:3px;background:#0984b4;margin-top:13px;border-radius:2px}
+.h52-intro-copy p{font-size:18px;line-height:1.72}
+.h52-intro-copy .h52-link{margin-top:14px}
+.h52-intro-photo{min-height:220px;border-radius:6px;background:linear-gradient(110deg,#0d36521b,#112f4510),url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85') center 55%/cover no-repeat;box-shadow:8px 8px 0 #e3eff5}
+.h52-offers{background:#f1f7fa;padding:56px 0;border:0}
+.h52-offers h2{font-size:clamp(33px,4vw,49px)}
+.h52-offers h2 em{color:#0876a5}
+.h52-offer-lead{font-size:17px;margin-top:9px}
+.h52-offer-grid{gap:18px;margin-top:29px}
+.h52-offer{border:0;border-top:3px solid #1797bf;border-radius:6px;background:#fff;padding:25px 25px 17px;box-shadow:0 4px 16px #113c5710;transition:transform .25s,box-shadow .25s}
+.h52-offer:first-child{background:#092c46;border-color:#79d8f2;color:white}
+.h52-offer:first-child h3{color:white}
+.h52-offer:first-child p{color:#d1e4ee}
+.h52-offer:first-child .h52-link{color:#8bdef6}
+.h52-offer:first-child .h52-offer-icon{background:#ffffff13;color:#89def5}
+.h52-offer:nth-child(3){border-color:#56a5bb}
+.h52-offer-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:9px;color:#086d9e;background:#e6f3f8;margin-bottom:20px}
+.h52-offer h3{font-size:23px;letter-spacing:-.025em}
+.h52-offer p{font-size:16px;line-height:1.65;margin-bottom:16px}
+.h52-offer:hover{transform:translateY(-4px);box-shadow:0 12px 30px #113c5720}
+.h52-process{padding:52px 0;background:#fff}
+.h52-process h2{max-width:850px;font-size:clamp(28px,3.2vw,40px)}
+.h52-steps{gap:24px;margin-top:28px}
+.h52-steps li{border-top:2px solid #8bc5d9;padding-top:18px}
+.h52-steps li>span{background:#0b6c99;color:white;border-radius:6px}
+.h52-steps h3{font-size:19px}
+.h52-steps p{font-size:15px}
+.h52-note{padding-top:12px;border-top:1px solid #e2ecf1;margin-top:18px}
+.h52-sector{background:#e8f3f8;border:0;padding:28px 0}
+.h52-chips span{background:#fff;border-color:#bfdce9;color:#163e58;padding:8px 14px}
+.h52-why-section{padding:42px 0}
+.h52-why li{gap:12px}
+.h52-why li svg{background:#e0f1f7;border-radius:50%;padding:3px;width:25px;height:25px}
+.h52-contact{background:#092c46}
+@media(max-width:780px){.h52-hero-inner{padding:46px 0 50px}.h52-intro,.h52-offers,.h52-process{padding:35px 0}.h52-intro-row{grid-template-columns:1fr;gap:24px}.h52-intro-photo{min-height:190px;box-shadow:5px 5px 0 #e3eff5}.h52-intro-copy p{font-size:16px}.h52-offer{padding:20px 20px 12px}.h52-offer-icon{width:53px;height:53px;margin-bottom:13px}.h52-offer h3{font-size:21px}.h52-offer-grid{gap:13px}.h52-steps{gap:17px}}
+@media(max-width:420px){.h52-hero h1{font-size:37px}}
+@media(prefers-reduced-motion:reduce){.h52-offer{transition:none}.h52-offer:hover{transform:none}}
