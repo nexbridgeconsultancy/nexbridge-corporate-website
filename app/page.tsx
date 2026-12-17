@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight, ArrowUpRight, Building2, Check, Compass, HardHat, Laptop,
+  ArrowRight, ArrowUpRight, Building2, Check, BrainCircuit, HardHat, Laptop,
   MessageCircle, Phone, Mail, Truck, Hotel, BriefcaseBusiness, UsersRound,
 } from "lucide-react";
 import EnquiryBrief from "./components/EnquiryBrief";
 import "./home-v53.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Nexbridge | Workforce, Management & Business Software Singapore" },
-  description: "Workforce advisory, management consulting and customised business software for Singapore companies. Discuss your business needs with Nexbridge.",
+  title: { absolute: "Nexbridge | Management Consulting, Business Software & AI Singapore" },
+  description: "Management consulting, workforce planning, customised business software, AI and technology advisory for Singapore companies.",
   alternates: { canonical: "/" }, openGraph: { url: "/" },
 };
 const stages = [
-  ["Understand", "Tell us about your roles, requirements and business priorities."],
-  ["Plan", "Identify the skills, resources and operational changes you need."],
-  ["Agree", "Define the scope and decide which services or providers are appropriate."],
-  ["Support", "Help your team plan training, onboarding and day-to-day workflows."],
+  ["Understand", "Tell us about your requirements and business priorities."],
+  ["Plan", "Identify the resources, processes and technology you need."],
+  ["Agree", "Agree the scope, deliverables and next steps."],
+  ["Support", "Support implementation, training and day-to-day workflows."],
 ];
 const sectors = [
   { name: "Technology", Icon: Laptop },
@@ -39,7 +39,7 @@ export default function Home() {
         <h1>Hire the right people.<br/><em>Run your business better.</em></h1>
         <p>Workforce advisory, management consulting and business software for Singapore companies.</p>
         <div className="h53-actions">
-          <Link className="v5-btn v5-btn-light" href="#enquiry">Discuss workforce needs <ArrowRight size={18}/></Link>
+          <Link className="v5-btn v5-btn-light" href="#enquiry">Discuss your business needs <ArrowRight size={18}/></Link>
           <a className="h53-wa" href="https://wa.me/6589407056"><MessageCircle size={19}/> Talk to us on WhatsApp</a>
         </div>
       </div>
@@ -59,22 +59,22 @@ export default function Home() {
         <div className="h53-feature">
           <div className="h53-feature-copy">
             <div className="h53-icon-dark"><UsersRound size={29} strokeWidth={1.6}/></div>
-            <h3>Workforce &amp; hiring support</h3>
-            <p>Make informed workforce decisions, from defining the right skills to planning how your team will operate.</p>
-            <ul>{["IT and non-IT workforce requirements","Skills, capacity and training needs","Onboarding and operational readiness"].map(x=><li key={x}><Check size={17}/>{x}</li>)}</ul>
-            <Link className="v5-btn v5-btn-light" href="/workforce">Explore workforce advisory <ArrowRight size={17}/></Link>
+            <h3>Management consulting &amp; workforce planning</h3>
+            <p>Plan your workforce, improve how your teams operate and turn business priorities into practical decisions.</p>
+            <ul>{["Workforce needs, skills and capacity planning","Training, onboarding and operational readiness","Business strategy and process improvement"].map(x=><li key={x}><Check size={17}/>{x}</li>)}</ul>
+            <Link className="v5-btn v5-btn-light" href="/management-consulting">Explore management consulting <ArrowRight size={17}/></Link>
           </div>
           <div className="h53-feature-photo" role="img" aria-label="Contemporary collaborative office environment"/>
         </div>
-        <p className="h53-scope">For regulated recruitment and placement, employers should work directly with an appropriately licensed employment agency. Nexbridge provides workforce advisory.</p>
+        <p className="h53-scope">Workforce advisory is part of our management consulting services; regulated employment placement is outside our scope.</p>
         <div className="h53-secondary">
           <article>
-            <Compass size={34} strokeWidth={1.55}/>
-            <div><h3>Make operations work better.</h3><p>Management consulting for clearer priorities, efficient workflows and practical business planning.</p><Link className="h53-link" href="/management-consulting">Management consulting <ArrowUpRight size={17}/></Link></div>
+            <Laptop size={34} strokeWidth={1.55}/>
+            <div><h3>Build tools that fit your business.</h3><p>HRMS, CRM, websites, customised business software and API integrations.</p><Link className="h53-link" href="/solutions">Business software <ArrowUpRight size={17}/></Link></div>
           </article>
           <article>
-            <Laptop size={34} strokeWidth={1.55}/>
-            <div><h3>Build tools that fit your business.</h3><p>HRMS, CRM, websites, custom business software, API integrations and AI automation.</p><Link className="h53-link" href="/solutions">Business software &amp; AI <ArrowUpRight size={17}/></Link></div>
+            <BrainCircuit size={34} strokeWidth={1.55}/>
+            <div><h3>Put technology to work.</h3><p>AI integration, workflow automation and technology advisory for better business decisions.</p><Link className="h53-link" href="/ai-automation">Technology &amp; AI <ArrowUpRight size={17}/></Link></div>
           </article>
         </div>
       </div>
