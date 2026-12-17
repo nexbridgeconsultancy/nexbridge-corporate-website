@@ -1,36 +1,23 @@
-import VisualStory from "./components/VisualStory";
-import IntelligenceJourney from "./components/IntelligenceJourney";
 import type { Metadata } from "next";
-import "./homepage-v04.css";
-import "./launch-polish.css";
 import Link from "next/link";
-import { ArrowUpRight,ArrowRight,BriefcaseBusiness,CloudCog,BrainCircuit,Code2,Compass,Building2,HeartPulse,Truck,Factory,CheckCircle2 } from "lucide-react";
-
+import { ArrowUpRight, Compass, CloudCog, Code2, BrainCircuit, ArrowRight } from "lucide-react";
 import HomeSlideshow from "./components/HomeSlideshow";
-export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
-const services=[
-{icon:Compass,title:"Management Consulting",description:"Business strategy, operating models and practical transformation planning.",href:"/management-consulting",number:"01"},
-{icon:Code2,title:"IT Consulting & Solutions",description:"Technology strategy, architecture and delivery planning.",href:"/it-consulting",number:"02"},
-{icon:CloudCog,title:"Cloud & DevOps",description:"Cloud foundations, automation, CI/CD and reliability.",href:"/cloud-devops",number:"03"},
-{icon:BrainCircuit,title:"AI & Automation",description:"Connect business priorities with responsible AI, intelligent workflows and measurable outcomes.",href:"/ai-automation",number:"04"}];
-const industries=[
-{icon:Code2,label:"Technology & SaaS"},
-{icon:BriefcaseBusiness,label:"Professional Services"},
-{icon:HeartPulse,label:"Healthcare"},
-{icon:Building2,label:"Financial Services"},
-{icon:Truck,label:"Logistics & Supply Chain"},
-{icon:Factory,label:"Growing Enterprises"},{icon:Building2,label:"Civil Infrastructure & Utilities"},{icon:Factory,label:"Energy & Industrial Sectors"}];
-export default function Home(){return <div className="n4 nb-polish">
-<section className="n4-hero"><HomeSlideshow/><div className="wrap n4-hero-grid">
-<div className="n4-hero-copy"><div className="n4-kicker n4-kicker-light">SINGAPORE-BASED · GLOBALLY MINDED</div><h1>Bridging Vision.<br/><span>Delivering Value.</span></h1>
-<p className="n4-hero-lead">Reduce complexity. Improve operations. Build for growth.</p><p className="n4-hero-detail">Singapore-based consulting for business transformation, practical AI adoption, modern applications and dependable cloud infrastructure.</p>
-<div className="n4-actions"><Link href="/contact" className="n4-primary">Start a Conversation <ArrowUpRight size={19}/></Link><Link href="#services" className="n4-secondary">Explore Our Services <ArrowRight size={18}/></Link></div>
-<div className="n4-hero-bottom"><span>STRATEGY</span><i/><span>AI & TECHNOLOGY</span><i/><span>EXECUTION</span></div></div>
-<div className="n4-hero-visual nb-original-hero-visual" aria-hidden="true"><div className="n4-visual-halo"/><div className="n4-visual-grid"/></div>
-</div></section>
-<section className="n4-principles"><div className="wrap n4-principles-inner"><span>OUR APPROACH</span><strong>Understand the challenge.</strong><strong>Define the direction.</strong><strong>Make progress measurable.</strong></div></section>
-<section className="n4-section" id="services"><div className="wrap"><div className="n4-heading-row"><div><div className="n4-kicker">01 / WHAT WE DO</div><h2>Expertise built around<br/><em>your business goals.</em></h2></div><p>Practical advisory across business operations, technology strategy, AI and modern engineering.</p></div><div className="n4-service-grid">{services.map(s=><Link href={s.href} key={s.number} className="n4-service-card"><div className="n4-card-top"><s.icon size={32} strokeWidth={1.5}/><span>{s.number} / 04</span></div><h3>{s.title}</h3><p>{s.description}</p><div className="n4-card-link">Explore service <ArrowUpRight size={19}/></div></Link>)}</div></div></section>
-<IntelligenceJourney/><VisualStory/><section className="n4-about"><div className="wrap n4-about-grid"><div className="n4-about-art"><div className="n4-about-ring" aria-hidden="true"/><div className="n4-about-text">From priorities<br/>to <em>progress.</em></div></div><div className="n4-about-copy"><div className="n4-kicker">02 / ABOUT NEXBRIDGE</div><h2>Business first.<br/><em>Technology informed.</em></h2><p>Nexbridge Management Consulting Pte. Ltd. is a Singapore-based management and technology consultancy.</p><p>We focus on understanding business needs, evaluating options and building realistic plans for implementation.</p><div className="n4-checks"><span><CheckCircle2 size={18}/> Business-led assessment</span><span><CheckCircle2 size={18}/> Practical recommendations</span><span><CheckCircle2 size={18}/> Clear implementation priorities</span></div><Link href="/about" className="n4-outline">Our Approach <ArrowUpRight size={18}/></Link></div></div></section>
-<section className="n4-section n4-industry-section"><div className="wrap"><div className="n4-heading-row"><div><div className="n4-kicker">03 / SECTOR PERSPECTIVES</div><h2>Context matters.<br/><em>In every industry.</em></h2></div><p>Explore how business and technology challenges vary across sectors.</p></div><div className="n4-industry-grid">{industries.map(x=><Link href="/industries" className="n4-industry" key={x.label}><x.icon size={25} strokeWidth={1.6}/><strong>{x.label}</strong><ArrowUpRight size={16}/></Link>)}</div><p className="n4-industry-note">Areas of advisory focus; not a claim of existing client engagements.</p></div></section>
-<section className="n4-cta"><div className="wrap n4-cta-inner"><div><div className="n4-kicker n4-kicker-light">04 / LET&apos;S CONNECT</div><h2>Ready to move<br/><em>forward together?</em></h2><p>Tell us about your priorities and explore the next step.</p></div><Link href="/contact" className="n4-primary n4-primary-light">Get in Touch <ArrowUpRight size={20}/></Link></div></section>
-</div>}
+import BusinessPreview from "./components/BusinessPreview";
+import { products } from "./business-solutions";
+import { productIcons } from "./components/ProductIcons";
+import { ButtonLink, Closing } from "./components/SiteElements";
+export const metadata:Metadata={alternates:{canonical:"/"},openGraph:{url:"/"}};
+const consulting=[
+ {title:"Management consulting",description:"Business strategy, workforce planning and operational improvement.",href:"/management-consulting",Icon:Compass},
+ {title:"IT consulting",description:"Technology strategy, system modernisation and software engineering.",href:"/it-consulting",Icon:Code2},
+ {title:"AI & automation",description:"Practical AI adoption, integrated tools and responsible automation.",href:"/ai-automation",Icon:BrainCircuit},
+ {title:"Cloud & DevOps",description:"Secure cloud foundations, automation and reliable software delivery.",href:"/cloud-devops",Icon:CloudCog}
+];
+export default function Home(){return <>
+<section className="v5-home-hero"><HomeSlideshow/><div className="wrap v5-hero-content"><span className="v5-eyebrow">Singapore · Business & technology consulting</span><h1>Bridging Vision.<br/><em>Delivering Value.</em></h1><p>From business strategy to customised software, AI and connected systems — we help businesses work smarter, grow and adapt.</p><div className="v5-actions"><ButtonLink href="/solutions" light>Explore our solutions</ButtonLink><Link href="/contact" className="v5-text-link v5-on-dark">Speak to our team <ArrowRight size={18}/></Link></div></div></section>
+<section className="v5-section v5-soft"><div className="wrap"><div className="v5-heading"><div><span className="v5-eyebrow">Business solutions</span><h2>Your business.<br/>Your requirements.<br className="v5-mobile-only"/> <em>Your software.</em></h2></div><p>We design, develop, customise, integrate and support tools around the way you work.</p></div><div className="v5-product-grid">{products.map(p=>{const Icon=productIcons[p.icon];return <Link href={"/solutions#"+p.id} className="v5-product-card" key={p.id}><Icon size={27} strokeWidth={1.65}/><h3>{p.title}</h3><p>{p.summary}</p><span>Explore solution <ArrowUpRight size={16}/></span></Link>})}</div></div></section>
+<section className="v5-section"><div className="wrap v5-split"><div><span className="v5-eyebrow">Software made for your workflow</span><h2>One connected<br/>business.</h2><p className="v5-lead">Bring people, customers, orders and approvals into systems that your team can actually use. Start with the essentials and evolve as you grow.</p><ButtonLink href="/solutions#custom">Discover custom software</ButtonLink></div><BusinessPreview/></div></section>
+<section className="v5-section v5-soft"><div className="wrap"><div className="v5-heading"><div><span className="v5-eyebrow">Consulting & engineering</span><h2>Expertise beyond software.</h2></div><p>Get the right strategy, systems and support to move forward with confidence.</p></div><div className="v5-consult-grid">{consulting.map(({Icon,...x})=><Link className="v5-consult-item" key={x.href} href={x.href}><Icon size={23}/><div><h3>{x.title}</h3><p>{x.description}</p></div><ArrowUpRight size={18}/></Link>)}</div></div></section>
+<section className="v5-section v5-compact"><div className="wrap v5-industry-line"><div><span className="v5-eyebrow">Industries</span><h2>Built around your sector.</h2><p>SMEs, professional services, construction, utilities, energy, hospitality, logistics and more.</p></div><ButtonLink href="/industries">Explore industries</ButtonLink></div></section>
+<Closing/>
+</>}

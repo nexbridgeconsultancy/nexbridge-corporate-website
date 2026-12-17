@@ -1,41 +1,15 @@
 "use client";
-import { useState, useRef } from "react";
+import {useEffect,useState,useRef} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import "./premium-navbar.css";
-import "./navbar-v07.css";
-
-const items = [
-  { label: "About", href: "/about" },
-  { label: "Solutions", href: "/solutions" },
-  { label: "Management", href: "/management-consulting" },
-  { label: "AI & Automation", href: "/ai-automation" },
-  { label: "IT Consulting", href: "/it-consulting" },
-  { label: "Cloud & DevOps", href: "/cloud-devops" },
-  { label: "Industries", href: "/industries" },
-  { label: "Contact", href: "/contact" },
-];
-
-export default function PremiumNavbar() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  return <header className="nb-nav-shell" onKeyDown={event=>{if(event.key==="Escape"&&open){setOpen(false);toggleRef.current?.focus();}}}>
-    <div className="wrap nb-nav-inner">
-      <Link href="/" className="nb-nav-brand" aria-label="Nexbridge homepage" onClick={()=>setOpen(false)}>
-        <Image src="/images/branding/nexbridge-c2.png" alt="Nexbridge" width={180} height={90} priority />
-      </Link>
-      <button ref={toggleRef} className="nb-v7-toggle" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="nb-main-nav" onClick={()=>setOpen(!open)}>
-        {open ? <X size={25}/> : <Menu size={25}/>}
-      </button>
-      <nav id="nb-main-nav" className={`nb-nav-links${open?" nb-v7-open":""}`} aria-label="Main navigation">
-        {items.map(item=><Link key={item.href} href={item.href}
-          onClick={()=>setOpen(false)}
-          className={`nb-nav-link${pathname===item.href?" nb-current":""}${item.href==="/contact"?" nb-contact-link":""}`}
-          aria-current={pathname===item.href?"page":undefined}><span>{item.label}</span></Link>)}
-      </nav>
-    </div>
-  </header>;
+import {usePathname} from "next/navigation";
+import {Menu,X,ChevronDown} from "lucide-react";
+const consulting=[{label:"Management consulting",href:"/management-consulting"},{label:"IT consulting",href:"/it-consulting"},{label:"Cloud & DevOps",href:"/cloud-devops"}];
+export default function PremiumNavbar(){
+ const path=usePathname(),[open,setOpen]=useState(false),[drop,setDrop]=useState(false);
+ const ref=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),menu=useRef<HTMLButtonElement>(null);
+ function close(){setOpen(false);setDrop(false)}
+ useEffect(()=>{function outside(e:PointerEvent){if(ref.current&&!ref.current.contains(e.target as Node))setDrop(false)}document.addEventListener("pointerdown",outside);return()=>document.removeEventListener("pointerdown",outside)},[]);
+ const link=(href:string,label:string,extra="")=><Link key={href} href={href} className={`v5-nav-link ${extra} ${path===href?"v5-current":""}`} aria-current={path===href?"page":undefined} onClick={close}>{label}</Link>;
+ return <header className="v5-header" onKeyDown={e=>{if(e.key==="Escape"){if(drop){setDrop(false);trigger.current?.focus()}else if(open){setOpen(false);menu.current?.focus()}}}}><div className="wrap v5-nav"><Link href="/" className="v5-brand" aria-label="Nexbridge homepage" onClick={close}><Image src="/images/branding/nexbridge-c2.png" alt="Nexbridge" width={180} height={90} priority/></Link><button type="button" ref={menu} className="v5-menu-toggle" aria-expanded={open} aria-controls="v5-nav-links" aria-label={open?"Close navigation":"Open navigation"} onClick={()=>{setOpen(!open);setDrop(false)}}>{open?<X/>:<Menu/>}</button><nav id="v5-nav-links" className={"v5-nav-links"+(open?" is-open":"")} aria-label="Main navigation">{link("/","Home")}{link("/about","About")}{link("/solutions","Business Solutions")}<div className="v5-dropdown" ref={ref}><button className={"v5-nav-link"+(consulting.some(x=>x.href===path)?" v5-current":"")} ref={trigger} onClick={()=>setDrop(!drop)} aria-expanded={drop} aria-controls="v5-consult-menu">Consulting <ChevronDown size={15}/></button>{drop&&<div id="v5-consult-menu" className="v5-dropdown-panel">{consulting.map(x=>link(x.href,x.label))}</div>}</div>{link("/ai-automation","AI & Automation")}{link("/industries","Industries")}{link("/contact","Contact","v5-nav-contact")}</nav></div></header>
 }
