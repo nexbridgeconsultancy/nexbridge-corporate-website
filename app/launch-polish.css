@@ -76,3 +76,6 @@
 .nb-polish .n4-hero .nb-original-hero-visual:before,
 .nb-polish .n4-hero .nb-original-hero-visual:after{display:none!important}
 @media(max-width:760px){.nb-polish .n4-hero .nb-original-hero-visual{display:none!important}.nb-polish .n4-hero-copy{padding-bottom:60px!important}}
+
+/* Corporate contact channels */
+.nb-polish-contact-card .nb-polish-location{padding:14px 0;overflow-wrap:anywhere}.nb-polish-location>svg{flex-shrink:0;margin-top:2px}.nb-polish-location strong{color:#0c2c4b}.nb-polish-location a{color:#075c92;font-weight:700;text-decoration:underline;text-underline-offset:3px}.nb-polish-location a:focus-visible{outline:2px solid #075c92;outline-offset:3px}
